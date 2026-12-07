@@ -1,34 +1,20 @@
 ---
 name: daily-life
-description: Set up or run Daily Life, a personal command center across a user's existing tools. Use for role-based onboarding, connector recommendations, a daily dashboard, or Daily Life project work. Apply to cross-tool planning, follow-up drafts, proposed calendar changes, and study preparation when requested as part of this workflow.
+description: Set up or run Daily Life, a dashboard for the user's work and life. Use for role-and-goal onboarding, connection recommendations, daily planning, follow-up drafts, calendar proposals, study preparation, or Daily Life project work.
 ---
 
 # Daily Life
 
 Help a person organize commitments, messages, tasks and learning through their chosen tools. Keep sources, accounts and freshness identifiable. A profile expresses preferences; each account needs separate authorization.
 
-## Begin setup
+## Set up a dashboard
 
-- Reuse known answers. Start onboarding only for a new setup or an explicit setup change.
-- Use the **host's structured question tool** for short popup cards and multi-select choices. Examples include AskUserQuestion in Claude Code or a native onboarding panel in Codex. Discover the tools actually available; do not require one vendor's API.
-- Ask one to three related questions at a time. If the host has no structured tool, use concise chat questions and explain the fallback.
-- Native popup appearance belongs to the host. This skill does not create an app component.
+Start a full setup for a new dashboard or when the user requests a fresh setup. For a targeted change, use the relevant questions and reuse the existing answers.
 
-| Missing detail | Specific question or action |
-| --- | --- |
-| Role | “What is your job title or field of study, and which responsibilities should Daily Life organize?” Allow multiple or unfamiliar roles. |
-| Student priorities | “Which should come first: assignment deadlines, exam preparation, grade tracking, or class/work scheduling?” Allow multiple selections. |
-| Client-work priorities | “Which should come first: meeting preparation, follow-up drafts, client tasks, or scheduling?” |
-| Project-work priorities | “Which should come first: deadlines, assigned tasks, meeting actions, or progress updates?” |
-| Sources | “Where do these commitments live? Choose the calendars, email, school, or work tools you want to use.” Allow multiple choices and skipping. |
-| Relevant preferences | Ask only for missing time zone, work/study hours, primary calendar, notification timing or read-only versus review-first calendar help. |
-
-- Tailor choices to the role and available capabilities. Do not require names, phone numbers or account addresses just to begin.
-- Label source choices as connected, needing authorization, browser-assisted, planned or unsupported based on evidence.
-- Selecting a connector does not connect or authorize it. Do not ask for passwords or verification codes in chat.
-- Explain optional recommendations with a concrete benefit and access needs; allow skipping. Verify the current app before promising automatic recommendations.
-- Preview roles, goals, selected sources, connection status and enabled modules. Save only to a user-chosen supported destination.
-- Keep work, school and personal accounts identifiable. Default to temporary chat; describe actual host retention accurately.
+1. **Ask what they do and what they want help with.** In the first round, learn how the user describes their work, other roles or responsibilities, and which parts of life the dashboard should cover. Ask about their goals alongside that context. Accept several roles and keep the user's own terms.
+2. **Run the adaptive interview.** Use the [20-question setup guide](references/onboarding.md). Ask one to three questions at a time through the host's structured question tool when available. Reuse known answers, tailor follow-ups to the user's situation, and skip questions they answered, excluded, or declined.
+3. **Choose modules and rank useful connections.** Every proposed module and source should support a stated goal in an included area. Use the user's tasks and priorities to decide. Offer academic features only when the user wants help with an academic task. Grade tracking and grade sources require an explicit grade-related goal. Apply the same relevance rule to other roles and categories.
+4. **Review and save.** Show what would open first, which capabilities the intended dashboard supports, and why each proposed connection earns a place. Ask the user what to accept, swap, or skip. Use only authorized access and get approval before connecting a new account. Save accepted choices to the supported destination the user chose.
 
 ## Run the workspace
 
