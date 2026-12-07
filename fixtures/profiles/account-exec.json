@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "timezone": "America/Chicago",
+  "workingHours": {
+    "start": "09:00",
+    "end": "17:00"
+  },
+  "chatHistoryDefault": "temporary",
+  "emailMode": "draft_only",
+  "calendarMode": "approval_required",
+  "enabledModules": [],
+  "id": "account-exec",
+  "displayName": "Jordan Ellis",
+  "roles": [
+    "account_exec"
+  ],
+  "goals": [
+    "prepare_for_meetings",
+    "draft_followups"
+  ],
+  "selectedConnectorIds": [
+    "outlook-calendar",
+    "outlook-email"
+  ]
+}

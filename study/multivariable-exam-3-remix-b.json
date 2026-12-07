@@ -1,0 +1,230 @@
+{
+  "title": "MATH 2300 · Exam 3 · NEW Remix B",
+  "instructions": [
+    "Eight questions, 100 points. Suggested practice time: 90 minutes (a study target, not an official exam time). Use your permitted reference materials and paper for sketches/work.",
+    "Answers are hidden until /solution. Use /hint only if stuck; /mark flags a question; /score N saves your own score. This is practice, not automatic grading.",
+    "New questions in the style of the posted past paper. Scope: triple integrals/coordinates, vector fields, line integrals, potentials, Green, curl/divergence, surface parametrizations and area. No Stokes, divergence theorem or flux."
+  ],
+  "topics": {
+    "concepts": "Concepts and theorem conditions",
+    "coordinates": "Triple integrals and coordinates",
+    "fields": "Vector-field graphs",
+    "line_integrals": "Line integrals and differentials",
+    "conservative": "Potentials and path independence",
+    "green": "Green’s theorem and orientation",
+    "operators": "Gradient, divergence and curl",
+    "surfaces": "Parametric surfaces and surface area"
+  },
+  "review": [
+    {
+      "title": "How this remix follows the original",
+      "blocks": [
+        "Remix B follows Exam3-v2 question order and point totals.",
+        "The excluded general 15.9 transformation question is replaced by a surface-area patch in A. The excluded double-integral-only order-change question is replaced by a scalar ds integral in B. The excluded 2D area statement is replaced by a surface-area statement in B. These substitutions target the verified current Exam 3 scope.",
+        "All other questions retain their original roles with changed functions, values, curves, fields or geometry. The arrow plots are newly generated; exact component pairs supply magnitude information in plain text.",
+        "Try the whole exam before revealing solutions. For focused practice, choose a topic or q1 through q8. Each exam saves progress independently from the original study bank and the other remix."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "title": "True or false? Justify each statement.",
+      "points": 16,
+      "tags": [
+        "concepts",
+        "line_integrals",
+        "surfaces",
+        "coordinates"
+      ],
+      "blocks": [
+        "Each part is worth 4 points. Assume sufficient smoothness wherever a theorem requires it.",
+        "(a) Reversing a curve’s direction leaves ∫_C f ds unchanged.",
+        "(b) Green’s theorem applies whenever F is smooth on C itself, even if F is undefined at a point inside C.",
+        "(c) If r_u·r_v=0, then the surface area element must equal du dv.",
+        "(d) The two integrals below represent the same volume:",
+        "∫_(x=0)^3 ∫_(y=0)^(sqrt(9-x²)) ∫_(z=0)^(9-x²-y²) 1 dz dy dx",
+        "= ∫_(θ=0)^(π/2) ∫_(r=0)^3 ∫_(z=0)^(9-r²) r dz dr dθ."
+      ],
+      "hint": "Distinguish orientation, smoothness over the interior, perpendicular versus unit tangent vectors, and the cylindrical Jacobian.",
+      "solution": [
+        "(a) TRUE. ds is arc length; the speed factor is nonnegative and does not change the scalar line integral when direction reverses.",
+        "(b) FALSE. The standard theorem requires continuous relevant partial derivatives on an open set containing the entire region and its boundary. A singularity inside blocks that direct application.",
+        "(c) FALSE. Perpendicular tangents give |r_u×r_v|=|r_u||r_v|, which need not be 1. For r=⟨2u,3v,0⟩, the area factor is 6.",
+        "(d) TRUE. The xy-shadow is the first-quadrant disk of radius 3; z runs from 0 to 9-r² and dV contributes r.",
+        "Self-score: 2 points per true/false choice and 2 for its justification."
+      ],
+      "source": "Exam3-v2 Q1 style; excluded double-integral-only item replaced by current-scope surface-area reasoning."
+    },
+    {
+      "id": 2,
+      "title": "Recognize three-dimensional shapes",
+      "points": 9,
+      "tags": [
+        "coordinates"
+      ],
+      "blocks": [
+        "For each equation identify the shape (sphere, plane, cone, or cylinder), name a coordinate system in which the equation has that meaning, and briefly explain. Each part is worth 3 points.",
+        "(a) ρ=5.",
+        "(b) z=2r, with r≥0.",
+        "(c) x=2y, with z unrestricted."
+      ],
+      "hint": "ρ measures distance to the origin; cylindrical r measures distance to the z-axis. A missing z means the shape extends freely in z.",
+      "solution": [
+        "(a) SPHERE, spherical coordinates: x²+y²+z²=25.",
+        "(b) CONE, cylindrical coordinates: z=2sqrt(x²+y²), the upper nappe only.",
+        "(c) PLANE, rectangular coordinates: x-2y=0, a vertical plane through the z-axis.",
+        "Self-score: 1 point each for shape, coordinate system, and justification per part."
+      ],
+      "source": "Exam3-v2 Q2 style; new equations and geometric cases."
+    },
+    {
+      "id": 3,
+      "title": "Identify a field and predict the sign of work",
+      "points": 8,
+      "tags": [
+        "fields",
+        "line_integrals"
+      ],
+      "blocks": [
+        {
+          "graph": "remix-b-field"
+        },
+        "(a) Which formula matches the plotted vectors? Justify using at least one point. (4 points)",
+        "I: ⟨x,y⟩     II: ⟨-2xy,y⟩     III: ⟨-2xy,-y⟩",
+        "(b) C is the vertical segment from (-1,1) to (-1,3), traversed upward. Is ∫_C F·dr positive, negative, or zero? Explain. (4 points)"
+      ],
+      "hint": "At (1,1) the vector is ⟨-2,1⟩. Along the stated path only the vertical component contributes to work.",
+      "solution": [
+        "(a) II. The plotted vector at (1,1) is ⟨-2,1⟩; I would give ⟨1,1⟩ and III would give ⟨-2,-1⟩.",
+        "(b) POSITIVE. Along x=-1 and 1≤y≤3, the upward tangent aligns with Q=y>0. Horizontal components do no work along this vertical segment.",
+        "Optional numerical check: r(t)=⟨-1,t⟩, 1≤t≤3; F·r′=t, so the work is ∫_1^3 t dt=4.",
+        "Self-score: 2 for choosing II and 2 for checking a point; 2 for the positive sign and 2 for the tangent/component explanation."
+      ],
+      "source": "Exam3-v2 Q3 style; new field, shuffled choices and changed path."
+    },
+    {
+      "id": 4,
+      "title": "A scalar line integral and orientation",
+      "points": 10,
+      "tags": [
+        "line_integrals"
+      ],
+      "blocks": [
+        "Let C be the first-quadrant quarter-circle x²+y²=9, from (3,0) to (0,3).",
+        "(a) Give a parametrization and compute ds. (3 points)",
+        "(b) Evaluate ∫_C xy ds. (5 points)",
+        "(c) What happens to this value if the direction of C is reversed? Explain. (2 points)"
+      ],
+      "hint": "Use x=3cos t, y=3sin t. The speed is constant, and xy contributes another factor of 9.",
+      "solution": [
+        "(a) r(t)=⟨3cos t,3sin t⟩, 0≤t≤π/2. r′=⟨-3sin t,3cos t⟩ has norm 3, so ds=3dt.",
+        "(b) ∫_C xy ds=27∫_0^(π/2) sin t cos t dt=27/2.",
+        "(c) It remains 27/2. Scalar integration against ds is independent of orientation.",
+        "Self-score: 2 for the parametrization and limits, 1 for speed; 3 for the substituted integral and 2 for evaluation; 2 for reversal plus explanation."
+      ],
+      "source": "Current-scope replacement for the excluded Exam3-v2 Q4 double-integral-only order change; same 10-point slot."
+    },
+    {
+      "id": 5,
+      "title": "A two-variable potential with a trigonometric term",
+      "points": 12,
+      "tags": [
+        "conservative"
+      ],
+      "blocks": [
+        "Let F(x,y)=⟨2xy+cos x, x²+4y³⟩ and C be the line segment from (0,1) to (π,0).",
+        "(a) Find f such that ∇f=F and verify it. (8 points)",
+        "(b) Evaluate ∫_C F·dr. (4 points)"
+      ],
+      "hint": "The cos x term integrates into the potential along with x²y. The second component determines the remaining function of y.",
+      "solution": [
+        "(a) f=x²y+sin x+g(y). Matching f_y=x²+g′(y)=x²+4y³ gives g=y⁴+C.",
+        "A potential is f=x²y+sin x+y⁴+C. Its x and y derivatives are exactly the two components of F.",
+        "(b) f(π,0)=0 and f(0,1)=1, so work=-1.",
+        "Self-score: 3 for the initial integration with g(y), 3 for determining g, 2 for verification; 4 for the endpoint difference."
+      ],
+      "source": "Exam3-v2 Q5 style; new potential, trigonometric component and endpoints."
+    },
+    {
+      "id": 6,
+      "title": "A cylinder, a plane and an upward paraboloid",
+      "points": 18,
+      "tags": [
+        "coordinates"
+      ],
+      "blocks": [
+        "The solid E lies inside x²+y²=4, below z=6, and above z=2+x²+y².",
+        "(a) Sketch its shadow in the xy-plane. (4 points)",
+        "(b) Describe E using cylindrical inequalities. (6 points)",
+        "(c) Set up and evaluate a triple integral for volume. (8 points)"
+      ],
+      "hint": "The paraboloid rises upward. Verify that the upper plane is above it throughout the radius-2 shadow.",
+      "solution": [
+        "(a) The shadow is the full disk x²+y²≤4, radius 2, centered at the origin.",
+        "(b) E: 0≤θ≤2π, 0≤r≤2, 2+r²≤z≤6. Top and bottom meet at r=2.",
+        "(c) V=∫_(θ=0)^(2π) ∫_(r=0)^2 ∫_(z=2+r²)^6 r dz dr dθ.",
+        "Integrating z leaves (4-r²)r. Thus V=2π[2r²-r⁴/4]_0^2=8π.",
+        "Self-score: 4 for the shadow; 2 each for the θ, r and z bounds; 4 for the triple-integral setup including r and 4 for evaluation."
+      ],
+      "source": "Exam3-v2 Q6 style; new radius, plane and upward paraboloid."
+    },
+    {
+      "id": 7,
+      "title": "Work versus a dy integral on a parabola",
+      "points": 15,
+      "tags": [
+        "line_integrals"
+      ],
+      "blocks": [
+        "C is y=3x² from (-1,3) to (1,3).",
+        "(a) Give a parametrization with its interval. (3 points)",
+        "(b) Compute ∫_C ⟨y²,2x⟩·dr. (6 points)",
+        "(c) Compute ∫_C (2x-y) dy. (6 points)"
+      ],
+      "hint": "Use x=t, y=3t². For work, dot with ⟨1,6t⟩. For part (c), multiply by 6t, not by the speed.",
+      "solution": [
+        "(a) r(t)=⟨t,3t²⟩, -1≤t≤1, with r′=⟨1,6t⟩.",
+        "(b) F(r(t))=⟨9t⁴,2t⟩. Dotting gives 9t⁴+12t². Integral=18/5+8=58/5.",
+        "(c) dy=6t dt. The integrand becomes (2t-3t²)6t=12t²-18t³.",
+        "The t³ term is odd over [-1,1] and cancels. The result is 8.",
+        "Self-score: 3 for parametrization/direction; per integral, 3 for substitution and the correct differential, 3 for evaluation."
+      ],
+      "source": "Exam3-v2 Q7 style; new parabola, vector field and coordinate-integral expression."
+    },
+    {
+      "id": 8,
+      "title": "Green’s theorem on a trapezoid",
+      "points": 12,
+      "tags": [
+        "green"
+      ],
+      "blocks": [
+        "Let C be the boundary of the trapezoid with vertices (0,0),(3,0),(3,9),(0,3), oriented counterclockwise.",
+        "Let F(x,y)=⟨exp(x²-2x)*sin(9x), cos y+ln(2x+3)⟩.",
+        "Sketch the region and use Green’s theorem to evaluate ∮_C F·dr."
+      ],
+      "hint": "Find the equation of the slanted top edge. Differentiate only Q in x and P in y before attempting any integration.",
+      "solution": [
+        "The top edge joins (0,3) to (3,9), so y=2x+3. Region: 0≤x≤3 and 0≤y≤2x+3.",
+        "P_y=0; Q_x=2/(2x+3). The domain has x≥0, so the logarithm and its derivatives are defined on an open neighborhood of the region.",
+        "The orientation is positive: I=∫_(x=0)^3 ∫_(y=0)^(2x+3) 2/(2x+3) dy dx.",
+        "The inner integration cancels the height factor, leaving ∫_0^3 2 dx=6.",
+        "Self-score: 3 for the region, 3 for Q_x-P_y, 3 for the correctly oriented integral, 3 for evaluation."
+      ],
+      "source": "Exam3-v2 Q8 style; new field, vertices and slanted edge."
+    }
+  ],
+  "formulas": [
+    "Cylindrical: x=r cos θ, y=r sin θ, z=z; dV=r dz dr dθ.",
+    "Spherical: x=ρ sin φ cos θ, y=ρ sin φ sin θ, z=ρ cos φ.",
+    "Spherical volume: dV=ρ² sin φ dρ dφ dθ. φ is measured down from +z.",
+    "Scalar line integral: ∫ f(r(t)) |r′(t)| dt.",
+    "Work: ∫ F(r(t)) · r′(t) dt. A dy integral uses y′(t) dt.",
+    "Potential: F=∇f => work=f(B)-f(A). Check the domain.",
+    "Green: ∮ P dx+Q dy = ∬ (Q_x-P_y) dA for positive orientation.",
+    "div F=P_x+Q_y+R_z; curl F=<R_y-Q_z,P_z-R_x,Q_x-P_y>.",
+    "Surface area: ∬ |r_u × r_v| du dv.",
+    "For z=g(x,y): dS=sqrt(1+g_x²+g_y²) dx dy."
+  ]
+}

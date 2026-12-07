@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {reviewPractice} from '../lib/practice-review.mjs';
+const questions=[{course:'Math',topic:'Calculus',question:'Original question',answer:'Unchecked answer',explanation:'Unchecked explanation'}];
+const response=practice=>async()=>Response.json({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify({practice})}]}]});
+test('review updates answers while keeping the original source question immutable',async()=>{const out=await reviewPractice(questions,'test-key',response([{index:0,answer:'Corrected answer',explanation:'Independent working'}]));assert.equal(out[0].question,'Original question');assert.equal(out[0].answer,'Corrected answer');});
+test('partial or duplicate reviews cannot release unchecked questions',async()=>{await assert.rejects(()=>reviewPractice(questions,'test-key',response([])),/incomplete/);await assert.rejects(()=>reviewPractice([...questions,...questions],'test-key',response([{index:0,answer:'A',explanation:'A'},{index:0,answer:'B',explanation:'B'}])),/incomplete/);});
+test('a failed review remains a failure instead of passing through the original answer',async()=>{await assert.rejects(()=>reviewPractice(questions,'test-key',async()=>Response.json({error:{code:'insufficient_quota'}},{status:429})),/could not finish/);});

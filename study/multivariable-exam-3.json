@@ -1,0 +1,563 @@
+{
+  "title": "MATH 2300 · Exam 3",
+  "topics": {
+    "concepts": "Concepts and theorem conditions",
+    "coordinates": "Triple integrals and coordinates",
+    "fields": "Vector-field graphs",
+    "line_integrals": "Line integrals and differentials",
+    "conservative": "Potentials and path independence",
+    "green": "Green’s theorem and orientation",
+    "operators": "Gradient, divergence and curl",
+    "surfaces": "Parametric surfaces and surface area"
+  },
+  "review": [
+    {
+      "title": "Build the skill, then test it",
+      "blocks": [
+        "Interactive Exam 3 review: an eight-question, 100-point mock exam plus thirteen focused drills. Work in the terminal, ask for a hint, reveal a worked solution when ready, and save your own score or review flag. Answers are not automatically graded.",
+        "Part | How to use it",
+        "Expanded review | Reconstruct the formulas and methods before looking at answers.",
+        "Practice Exam A: questions 1–8 | One uninterrupted attempt. Suggested practice time: 90 minutes, not an official exam time.",
+        "Targeted drills: questions 9–21 | Choose drills from the topics you missed.",
+        "Worked solutions | Check the setup, assumptions and orientation as well as the number.",
+        "What was remixed from the old exams",
+        "Practice Exam A follows the second past paper’s order and point totals. The excluded double-integral-only question 1(c) is replaced by a surface-area statement. Its excluded question 4 is replaced by a scalar ds integral. The other question types retain their roles: coordinate recognition, a field graph, a potential, a cylindrical solid, a parametrized curve and Green’s theorem.",
+        "The focused drills also use the first past paper’s spherical-volume, field-matching and surface-slicing styles. They add current-scope surface-area and operator questions because the two old papers do not cover every listed exam topic equally.",
+        "Scope boundaries",
+        "Use 15.6–15.8; the polar/cylindrical/spherical Jacobian factors from 15.3/15.7/15.8; 16.1–16.6; and surface area from 15.5. Do not spend this review on the excluded 15.9 general change of variables, Stokes’ theorem, the divergence theorem or surface flux.",
+        "Brightspace’s posted Exam 3 list controls scope. The reference sheet supplies facts, not a verified exam-materials policy. Kortext’s reader was blank, so no unseen textbook content or problem wording was used. This is a practice packet, not graded coursework."
+      ]
+    },
+    {
+      "title": "A reliable integral setup",
+      "blocks": [
+        "1. Name the solid. Translate “inside,” “above,” and “below” into inequalities.\n2. Choose coordinates. Pick the system that simplifies the boundaries, not only the integrand.\n3. Find the shadow. Project onto the plane of the outer two variables.\n4. Bound the inner variable. Fix the outer variables and slice through the solid.\n5. Include the Jacobian. Once, after transforming the integrand.\n6. Test a point. A simple interior point should satisfy every inequality.",
+        "Boundary | Useful rewrite / meaning",
+        "x² + y² = a² | r = a: vertical cylinder.",
+        "x² + y² + z² = a² | ρ = a: sphere centered at the origin.",
+        "z = k√(x² + y²), k > 0 | z = kr or cot φ = k: upper cone.",
+        "z = a − x² − y² | z = a − r²: downward paraboloid.",
+        "φ = π/2 | The xy-plane; no fixed radius.",
+        "dV=r dz dr dθ,    dV=ρ^2sinφ dρ dφ dθ",
+        "Why these factors are there",
+        "At radius r, a small angular change dθ sweeps arc length r dθ. That is the extra factor in polar area and cylindrical volume. In spherical coordinates, angular directions contribute lengths ρ dφ and ρ sin φ dθ, giving ρ² sin φ. These are volume scalings, not new pieces of the solid.",
+        "Changing order is a geometry problem",
+        "For a tetrahedron, rewrite its plane for whichever variable is innermost. Rebuild the middle bounds from the new projection. Outer bounds are constants; each inner bound can use only variables integrated later. If the “top surface” changes across the shadow, split the integral.",
+        "Angles: θ is the azimuth around the z-axis; φ is measured down from the positive z-axis. “Above an upper cone” usually means smaller φ. Check quadrants when using the inverse-tangent formulas on the reference sheet."
+      ]
+    },
+    {
+      "title": "Three similar-looking integrals",
+      "blocks": [
+        "∫_C f ds=∫_a^b f( r (t))| r  ′(t)| dt",
+        "∫_C F · d r =∫_a^b F ( r (t))· r  ′(t) dt",
+        "∫_C g dy=∫_a^b g( r (t))y′(t) dt",
+        "Scalar ds uses speed, which is nonnegative. Work uses a dot product with the tangent. A coordinate integral uses the derivative of that coordinate. Reversing orientation preserves a scalar ds integral and negates the other two.",
+        "Worked review: why an open-path integral can depend on the path",
+        "Let F = ⟨y,x²⟩. Compare two paths from (0,0) to (1,1). Along the L-shaped path through (1,0), the horizontal piece has y = 0 and contributes 0; the vertical piece has x = 1 and contributes 1.",
+        "∫_(C_L) F · d r =0+∫_0^1 1 dy=1",
+        "Along the diagonal r(t) = ⟨t,t⟩, 0 ≤ t ≤ 1:",
+        "∫_(C_d) F · d r =∫_0^1(t+t^2) dt=(5)/(6)",
+        "Same endpoints, different answers: the field is not conservative. The derivative test agrees: P_y = 1 and Q_x = 2x are not equal everywhere.",
+        "Choose a shortcut only after checking conditions",
+        "What you see | First method to consider",
+        "F = ∇f, endpoints A and B | Use f(B) − f(A). Closed-path work is zero.",
+        "Smooth field; simple closed planar boundary | Use Green’s theorem with positive orientation.",
+        "Scalar ds, or no valid shortcut | Parametrize and apply the correct substitution.",
+        "A potential is found by integrating one component, keeping an unknown function of the other variables, and matching every remaining derivative. Zero curl alone does not prove global conservativeness on a domain with a hole."
+      ]
+    },
+    {
+      "title": "Green, operators and surfaces",
+      "blocks": [
+        "∮_C P dx+Q dy=∬_D(Q_x-P_y) dA",
+        "Green: use Q_x − P_y, not the reverse. Counterclockwise is positive on the outside boundary. Negate for clockwise. The field must be smooth over the enclosed region, not just on the curve.",
+        "A term in P depending only on x disappears when taking P_y. A term in Q depending only on y disappears in Q_x. This is why an intimidating boundary integral can have a simple area-integral answer.",
+        "Operator | Input → output | Key fact",
+        "grad | Scalar → vector | Direction of fastest increase.",
+        "div | Vector → scalar | Local net outflow.",
+        "curl | 3D vector → 3D vector | Local rotational tendency.",
+        "curl (∇ f)= 0 ,     div ( curl  F )=0",
+        "Use sufficient smoothness. A conservative field can have nonzero divergence. In graph questions, arrows pointing outward are not by themselves a complete divergence calculation: look at how neighboring components change. To match a field, test the origin, axes and a point in each quadrant.",
+        "Surface-area workflow",
+        "A=∬_D| r _u× r _v| du dv,    dS=sqrt(1+g_x^2+g_y^2) dx dy",
+        "For a graph z = g(x,y), use r(u,v) = ⟨u,v,g(u,v)⟩. For a cylinder, use angle and height. For a sphere, use two angles. Set the parameter domain before integrating, and do not count the same patch repeatedly.",
+        "For a surface slice, set the appropriate coordinate to zero and solve within the original parameter restrictions. A cross-section can consist of multiple curves or lines.",
+        "Reference-sheet gaps to reconstruct from memory",
+        "The sheet names the scalar and vector line integrals, but you must supply their parametrized formulas. Know the surface-area cross product and graph shortcut. The sheet’s quadric-surface pictures are useful for recognizing geometry; do not mistake a cylinder for a sphere or a constant-φ surface for a fixed-radius circle."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "title": "True or false? Justify each answer.",
+      "points": 16,
+      "blocks": [
+        "(a) [4] For f(x,y) = cos(x² + y³), the work integral of ∇f around the unit circle centered at the origin is zero.",
+        "(b) [4] Every conservative vector field on all of three-dimensional space has divergence zero.",
+        "(c) [4] The surface r(u,v) = ⟨u,v,2u − v⟩, 0 ≤ u,v ≤ 1, has area √6.",
+        "(d) [4] The following conversion is correct:",
+        "∫_0^(sqrt(3))∫_0^(sqrt(3-x^2))∫_0^(3-x^2-y^2)1 dz dy dx=∫_0^(π/2)∫_0^(sqrt(3))∫_0^(3-r^2)1 dz dr dθ",
+        "If false, identify the exact problem and write the corrected integral."
+      ],
+      "tags": [
+        "concepts"
+      ],
+      "hint": "Check endpoint independence, divergence versus curl, a cross product, and the cylindrical Jacobian separately.",
+      "solution": [
+        "True, false, true, false.",
+        "(a) True. The potential f is smooth on the whole plane. Start and finish coincide, so f(B) − f(A) = 0.\n(b) False. F = ⟨x,y,z⟩ = grad((x²+y²+z²)/2), but div F = 3.\n(c) True. The tangent vectors are ⟨1,0,2⟩ and ⟨0,1,−1⟩. Their cross product is ⟨−2,1,1⟩, whose norm is √6. The parameter square has area 1.\n(d) False. The bounds and region conversion are right; the cylindrical Jacobian r is missing.",
+        "V=∫_0^(π/2)∫_0^(sqrt(3))∫_0^(3-r^2)r dz dr dθ",
+        "Partial credit: a label without a reason is incomplete. A counterexample establishes a false universal statement."
+      ],
+      "source": "Past-exam remix"
+    },
+    {
+      "id": 2,
+      "title": "Identify the surface and coordinate system.",
+      "points": 9,
+      "blocks": [
+        "For each item [3 points], choose sphere, plane, cone or cylinder, and name rectangular, cylindrical or spherical coordinates. Give any sign/half-surface restriction that matters.",
+        "(a)  r=4     (b)  y=-2z     (c)  φ=π/6"
+      ],
+      "tags": [
+        "coordinates"
+      ],
+      "hint": "r is distance from the z-axis; φ is the angle down from +z.",
+      "solution": [
+        "Cylinder, plane, upper cone.",
+        "(a) r = 4 is a radius-4 cylinder around the z-axis, in cylindrical coordinates; z is unrestricted.\n(b) y = −2z is a plane through the x-axis, in rectangular coordinates.\n(c) φ = π/6 is an upper cone, in spherical coordinates. Since z/r = cot(π/6) = √3, its equation is z = √3√(x²+y²), with z ≥ 0."
+      ],
+      "source": "Past-exam remix"
+    },
+    {
+      "id": 3,
+      "title": "Read the vector field below.",
+      "points": 8,
+      "blocks": [
+        "(a) [4] Select the field and justify your choice using at least two visible features:",
+        "A :⟨sin x,cos x⟩    B :⟨-xy,2y⟩    C :⟨2x,y⟩",
+        {
+          "graph": "mock"
+        },
+        "(b) [4] C is the vertical segment from (1,0) to (1,2), directed upward. Is the work along C positive, negative or zero? Explain using tangent directions; no exact integration is required."
+      ],
+      "tags": [
+        "fields"
+      ],
+      "hint": "Check y=0 and the origin. Along the vertical path, only the vertical component does work.",
+      "solution": [
+        "Choice B; positive work.",
+        "(a) For ⟨−xy,2y⟩ every arrow on y = 0 is zero. Above that axis the vertical component is positive, and for x > 0 the horizontal component is negative. This matches the plot. Choice A has a nonzero vector at the origin; choice C has nonzero horizontal arrows on the x-axis away from the origin.\n(b) Along x = 1 with y increasing from 0 to 2, the tangent points up and the vertical component 2y is positive except at the start. The horizontal component does no work on that vertical path. Exact check: ∫₀² 2y dy = 4.",
+        "Point guide: Q1 = 4 each. Q2 = 3 each. Q3 = 4 for the field with evidence and 4 for the work sign with evidence."
+      ],
+      "source": "Past-exam remix"
+    },
+    {
+      "id": 4,
+      "title": "A scalar integral on a semicircle.",
+      "points": 10,
+      "blocks": [
+        "C is the upper half of x² + y² = 4, directed from (2,0) to (−2,0).",
+        "(a) [3] Give a parametrization with its interval.\n(b) [4] Set up and evaluate the following integral, explicitly showing the speed factor:",
+        "∫_C y ds",
+        "(c) [3] What happens to the answer if the path is traversed backward? Explain."
+      ],
+      "tags": [
+        "line_integrals"
+      ],
+      "hint": "Use radius-2 circle coordinates. Compute speed before substituting into ds.",
+      "solution": [
+        "Scalar line integral: 8.",
+        "r (t)=⟨2cos t,2sin t⟩,  0≤ t≤π",
+        "r  ′(t)=⟨-2sin t,2cos t⟩,  | r  ′(t)|=2",
+        "∫_C y ds=∫_0^π(2sin t)(2) dt=8",
+        "The backward traversal also gives 8. A scalar ds integral uses speed, not a signed tangent component. A solution that obtains 4 omitted the radius factor in speed.",
+        "Point guide: parametrization/interval 3; correct substitution, including speed, 4; value and reversal explanation 3."
+      ],
+      "source": "Past-exam remix"
+    },
+    {
+      "id": 5,
+      "title": "Find and use a potential function.",
+      "points": 12,
+      "blocks": [
+        "F (x,y)=⟨4xy,2x^2+cos y⟩",
+        "(a) [8] Find f such that ∇f = F and verify both derivatives.\n(b) [4] Evaluate the work along the line segment from (1,0) to (2,π/2), using your potential."
+      ],
+      "tags": [
+        "conservative"
+      ],
+      "hint": "Integrate 4xy in x, keeping an unknown function of y. Then match Q.",
+      "solution": [
+        "Potential and endpoint difference.",
+        "Integrate P = 4xy with respect to x, retaining an unknown function of y:",
+        "f=2x^2y+h(y),    f_y=2x^2+h′(y)",
+        "Match f_y to Q = 2x² + cos y. Therefore h′(y) = cos y and h(y) = sin y + constant.",
+        "f(x,y)=2x^2y+sin y+C",
+        "Check f_x = 4xy and f_y = 2x² + cos y. Both components match on the whole plane.",
+        "∫_C F · d r =f(2,π/2)-f(1,0)=4π+1",
+        "The “line segment” description fixes an eligible path, but no parametrization is needed once the potential is found. Any path with those endpoints gives the same result.",
+        "Point guide: constructing and verifying the potential 8; correctly ordered endpoint evaluation 4."
+      ],
+      "source": "Past-exam remix"
+    },
+    {
+      "id": 6,
+      "title": "Volume in cylindrical coordinates.",
+      "points": 18,
+      "blocks": [
+        "E is inside x² + y² ≤ 4, above z = 2 − x² − y², and below z = 6.",
+        "(a) [4] Sketch and describe its shadow on the xy-plane.",
+        "(b) [6] Write all three cylindrical bounds, with the correct dependence between variables.",
+        "(c) [8] Set up and evaluate its volume. Include the volume differential."
+      ],
+      "tags": [
+        "coordinates"
+      ],
+      "hint": "The shadow is a radius-2 disk. Subtract the bottom surface from the top.",
+      "solution": [
+        "Cylindrical volume: 24π.",
+        "The shadow is the disk x² + y² ≤ 4. The lower paraboloid becomes z = 2 − r²; the top is z = 6.",
+        "0≤θ≤2π,  0≤ r≤2,  2-r^2≤ z≤6",
+        "V=∫_0^(2π)∫_0^2∫_(2-r^2)^6r dz dr dθ=2π∫_0^2(4+r^2)r dr=24π"
+      ],
+      "source": "Past-exam remix"
+    },
+    {
+      "id": 7,
+      "title": "A parabola and two differentials.",
+      "points": 15,
+      "blocks": [
+        "C follows y = 2x² from (−1,2) to (1,2).",
+        "(a) [3] Parametrize C with the correct endpoints and interval.\n(b) [6] Compute:",
+        "∫_C⟨3y^2,2x⟩· d r",
+        "(c) [6] Compute the different integral:",
+        "∫_C(x+y) dy"
+      ],
+      "tags": [
+        "line_integrals"
+      ],
+      "hint": "Take x=t and y=2t². For part (c), dy=4t dt, not speed dt.",
+      "solution": [
+        "Parametrized work versus a dy integral.",
+        "r (t)=⟨ t,2t^2⟩,  -1≤ t≤1,   r  ′(t)=⟨1,4t⟩",
+        "(b) Substitute into both the field and the tangent:",
+        "∫_(-1)^1⟨12t^4,2t⟩·⟨1,4t⟩ dt=∫_(-1)^1(12t^4+8t^2) dt=(152)/(15)",
+        "(c) Here dy = 4t dt. There is no speed factor and no second field component:",
+        "∫_C(x+y) dy=∫_(-1)^1(t+2t^2)(4t) dt=(8)/(3)"
+      ],
+      "source": "Past-exam remix"
+    },
+    {
+      "id": 8,
+      "title": "An intimidating field on a simple boundary.",
+      "points": 12,
+      "blocks": [
+        "C follows the boundary with vertices (0,0), (1,0), (1,5), (0,2), in that order, counterclockwise.",
+        "F (x,y)=⟨ e^(x^2+2x)cos(5x), cos y+ln(3x+2)⟩",
+        "Use Green’s theorem to evaluate the circulation. Show your region [3 points], derivative difference [3], and integral with its value [6]."
+      ],
+      "tags": [
+        "green"
+      ],
+      "hint": "P depends only on x. Write the slanted top edge as y=3x+2.",
+      "solution": [
+        "Green’s theorem: 3.",
+        "The trapezoid is 0 ≤ x ≤ 1, 0 ≤ y ≤ 3x + 2. The stated vertex order is counterclockwise. P depends only on x, so P_y = 0. The cos y term vanishes in Q_x.",
+        "Q_x-P_y=(3)/(3x+2)",
+        "∮_C F · d r =∫_0^1∫_0^(3x+2)(3)/(3x+2) dy dx=∫_0^1 3 dx=3",
+        "The logarithm is smooth on an open neighborhood of this trapezoid because 3x + 2 stays positive there. Directly integrating the complicated exponential term is unnecessary.",
+        "Point guide: Q6: shadow 4, bounds 6, differential/evaluation 8. Q7: parametrization 3, work 6, dy integral 6. Q8: region 3, derivative difference 3, integral/value 6."
+      ],
+      "source": "Past-exam remix"
+    },
+    {
+      "id": 9,
+      "title": "Type-check, then compute.",
+      "points": null,
+      "blocks": [
+        "f=x^2y+z^3,    F =⟨ x^2,yz,z^2⟩",
+        "(a) Find grad f, div F and curl F.\n(b) For each expression, say whether it is defined and whether the output is scalar or vector. Identify expressions guaranteed to be zero for sufficiently smooth inputs:",
+        "curl (∇ f),  ∇( div  F ),   div (∇ f)",
+        "curl ( div  F ),   div ( curl  F ),  ∇( curl  F )"
+      ],
+      "tags": [
+        "operators"
+      ],
+      "hint": "Type-check from the innermost operator outward. Gradient expects a scalar.",
+      "solution": [
+        "Derivatives and types.",
+        "∇ f=⟨2xy,x^2,3z^2⟩,   div  F =2x+3z,   curl  F =⟨-y,0,0⟩",
+        "Expression | Result / reason",
+        "curl(grad f) | Vector; identically zero for sufficiently smooth f.",
+        "grad(div F) | Vector; here it is ⟨2,0,3⟩.",
+        "div(grad f) | Scalar; here it is 2y + 6z, not generally zero.",
+        "curl(div F) | Not defined in the course’s usual scalar/vector calculus: input is scalar.",
+        "div(curl F) | Scalar; identically zero for sufficiently smooth F.",
+        "grad(curl F) | Not defined as the usual gradient of a scalar; curl F is vector-valued."
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 10,
+      "title": "The same solid, two orders.",
+      "points": null,
+      "blocks": [
+        "E is in the first octant and below x + 2y + z = 2. Write its volume first with order dz dy dx and then dx dy dz. Evaluate one integral and explain why both describe the same solid."
+      ],
+      "tags": [
+        "coordinates"
+      ],
+      "hint": "Find the three intercepts, then solve the same plane for the innermost variable.",
+      "solution": [
+        "A first-octant tetrahedron: 2/3.",
+        "V=∫_0^2∫_0^((2-x)/2)∫_0^(2-x-2y)1 dz dy dx=(2)/(3)",
+        "V=∫_0^2∫_0^((2-z)/2)∫_0^(2-2y-z)1 dx dy dz=(2)/(3)",
+        "The intercepts are x = 2, y = 1, z = 2. Both descriptions satisfy x,y,z ≥ 0 and x + 2y + z ≤ 2. Geometric check: their product divided by 6 is 2/3."
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 11,
+      "title": "Rewrite before evaluating.",
+      "points": null,
+      "blocks": [
+        "I=∫_(-1)^(1)∫_(-sqrt(1-x^2))^(sqrt(1-x^2))∫_0^(4-x^2-y^2)(x^2+y^2) dz dy dx",
+        "Sketch the projection, rewrite in cylindrical coordinates and evaluate. Explain the total power of r in your transformed integrand."
+      ],
+      "tags": [
+        "coordinates"
+      ],
+      "hint": "The integrand contributes r² and the volume differential contributes another r.",
+      "solution": [
+        "Weighted cylindrical integral: 5π/3.",
+        "The projection is the full unit disk. The integrand x² + y² becomes r² and dV supplies another r, so the transformed integrand is r³.",
+        "I=∫_0^(2π)∫_0^1∫_0^(4-r^2)r^3 dz dr dθ=2π∫_0^1(4-r^2)r^3 dr=(5π)/(3)"
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 12,
+      "title": "A ball above an upper cone.",
+      "points": null,
+      "blocks": [
+        "E is inside x² + y² + z² ≤ 9 and above z = √3√(x² + y²). Describe its spherical bounds and compute its volume."
+      ],
+      "tags": [
+        "coordinates"
+      ],
+      "hint": "On the cone, cos φ = sqrt(3) sin φ. Above the cone means smaller φ.",
+      "solution": [
+        "Sphere and cone: 9π(2 − √3).",
+        "The sphere gives 0 ≤ ρ ≤ 3. On the cone, ρ cos φ = √3 ρ sin φ, giving φ = π/6. Above the upper cone means 0 ≤ φ ≤ π/6; no azimuth restriction is present.",
+        "V=∫_0^(2π)∫_0^(π/6)∫_0^3ρ^2sinφ dρ dφ dθ=18π(1-(sqrt(3))/(2))=9π(2-sqrt(3))"
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 13,
+      "title": "A weighted spherical integral.",
+      "points": null,
+      "blocks": [
+        "E is inside the radius-2 ball, in the first octant, above z = √(x² + y²). Set up and evaluate:",
+        "∭_E z dV",
+        "Explain why its azimuth range differs from question 12."
+      ],
+      "tags": [
+        "coordinates"
+      ],
+      "hint": "Transform z as well as dV. The first octant restricts θ.",
+      "solution": [
+        "First-octant weighted integral: π/2.",
+        "The first octant restricts θ to 0 ≤ θ ≤ π/2. The cone z = r gives 0 ≤ φ ≤ π/4; the sphere gives 0 ≤ ρ ≤ 2. Substitute z = ρ cos φ as well as the volume factor.",
+        "∭_E z dV=∫_0^(π/2)∫_0^(π/4)∫_0^2ρ^3cosφsinφ dρ dφ dθ",
+        "=(π)/(2)·(1)/(4)·4=(π)/(2)"
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 14,
+      "title": "Three fields, four plots.",
+      "points": null,
+      "blocks": [
+        "Match each formula to one plot. Identify the plot that matches none, and give a candidate formula for it. Use origin/axis behavior and direction of rotation to justify your choices.",
+        "F =⟨2x,y⟩,    G =⟨ y,-x⟩,    H =⟨ x,y+1⟩",
+        {
+          "graph": "matching"
+        }
+      ],
+      "tags": [
+        "fields"
+      ],
+      "hint": "Test (1,0), (0,1), and the location where the field is zero.",
+      "solution": [
+        "F → D; G → A; H → C; none → B.",
+        "D: ⟨2x,y⟩ points outward; the horizontal component grows twice as quickly as x while the vertical component is y.\nA: ⟨y,−x⟩ rotates clockwise. At (1,0) it points down, and at (0,1) it points right.\nC: ⟨x,y+1⟩ points away from the shifted zero at (0,−1). In particular its value at the origin is ⟨0,1⟩.\nB: the arrows point inward, consistent with ⟨−x,−y⟩. That field is not one of the three listed.",
+        "A visual signature can be checked at just a few test points. Do not rely on an impression such as “looks swirly” when clockwise and counterclockwise are different answers."
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 15,
+      "title": "A three-dimensional potential.",
+      "points": null,
+      "blocks": [
+        "F =⟨2xy+2z,x^2,2x+3z^2⟩",
+        "Find a potential, verify all components, and evaluate the work along any piecewise-smooth path from (0,1,0) to (1,2,1)."
+      ],
+      "tags": [
+        "conservative"
+      ],
+      "hint": "Integrate in x, leaving g(y,z), then match both remaining components.",
+      "solution": [
+        "Three-dimensional potential: work = 5.",
+        "Integrate the first component in x: f = x²y + 2xz + g(y,z). Matching the y-derivative gives g_y = 0. Write g = h(z). Matching the z-derivative then gives h′(z) = 3z².",
+        "f=x^2y+2xz+z^3+C",
+        "Differentiate to recover all three components. The field is a gradient on all of three-dimensional space, so the path is irrelevant.",
+        "∫_C F · d r =f(1,2,1)-f(0,1,0)=2+2+1=5"
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 16,
+      "title": "A rotating field on a closed curve.",
+      "points": null,
+      "blocks": [
+        "For F = ⟨−y,x⟩ on the whole plane, decide whether F is conservative. Then find the circulation around the counterclockwise unit circle. Explain why the endpoint shortcut does or does not apply."
+      ],
+      "tags": [
+        "conservative",
+        "green"
+      ],
+      "hint": "Compare P_y and Q_x before using an endpoint shortcut.",
+      "solution": [
+        "Not conservative; circulation = 2π.",
+        "P_y = −1 while Q_x = 1. The planar curl is 2, not zero. There is no scalar potential on the whole plane, so f(B) − f(A) is not available even though the path is closed.",
+        "∮_C(-y) dx+x dy=∬_D2 dA=2π",
+        "Direct check: r(t) = ⟨cos t,sin t⟩, 0 ≤ t ≤ 2π, gives F(r(t)) · r′(t) = 1. Closed does not automatically mean zero; conservative plus closed does."
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 17,
+      "title": "Orientation on an ellipse.",
+      "points": null,
+      "blocks": [
+        "C is the clockwise boundary of x²/4 + y² ≤ 1. For F = ⟨−3y,x⟩, use Green’s theorem to calculate its work. Show the orientation sign and the area you use."
+      ],
+      "tags": [
+        "green"
+      ],
+      "hint": "Calculate the positive-orientation integral first, then negate for clockwise.",
+      "solution": [
+        "Clockwise ellipse: −8π.",
+        "Q_x-P_y=1-(-3)=4,    Area (D)=π(2)(1)=2π",
+        "Green’s theorem gives 8π for the positively oriented boundary. The requested orientation is clockwise, so:",
+        "∮_(C_( clockwise)) F · d r =-4(2π)=-8π",
+        "The orientation sign belongs outside the positive-area calculation. The ellipse has semiaxes 2 and 1; its area is not 4π."
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 18,
+      "title": "What meets the xy-plane?",
+      "points": null,
+      "blocks": [
+        "For each surface, find and sketch every part of its intersection with z = 0. State equations in x and y, not just parameter values.",
+        "(a)    r (u,v)=⟨4cos u,v,4sin u⟩,  0≤ u≤2π,   v∈ R",
+        "(b)    r (u,v)=⟨ u+v,u^2-2cos v,v⟩,   u,v∈ R"
+      ],
+      "tags": [
+        "surfaces"
+      ],
+      "hint": "Set the z component equal to zero, then substitute ALL allowed parameter values.",
+      "solution": [
+        "Two lines; then one parabola.",
+        "(a) z = 4 sin u = 0 gives u = 0, π or 2π within the allowed interval. Substituting into x = 4 cos u gives x = 4 or x = −4. Since y = v and v is unrestricted, the intersection is the two complete lines x = ±4 in the xy-plane. The values u = 0 and 2π describe the same line, not two different lines.\n\n(b) z = v = 0 forces v = 0. Then x = u and y = u² − 2. Thus the intersection is y = x² − 2, z = 0, with x unrestricted. Keeping only u = 0 would incorrectly shrink this to a point."
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 19,
+      "title": "A plane over a triangular region.",
+      "points": null,
+      "blocks": [
+        "Find the area of z = 3x + 4y above x ≥ 0, y ≥ 0, x + y ≤ 2. Give a parametrization, its domain, and the cross-product magnitude."
+      ],
+      "tags": [
+        "surfaces"
+      ],
+      "hint": "Use r(u,v)=<u,v,3u+4v>. Its parameter domain is a triangle.",
+      "solution": [
+        "Plane area: 2√26.",
+        "r (u,v)=⟨ u,v,3u+4v⟩,  0≤ u≤2,  0≤ v≤2-u",
+        "r _u=⟨1,0,3⟩,   r _v=⟨0,1,4⟩",
+        "r _u× r _v=⟨-3,-4,1⟩,  | r _u× r _v|=sqrt(26)",
+        "A=∫_0^2∫_0^(2-u)sqrt(26) dv du=2sqrt(26)",
+        "The triangular projection has base 2 and height 2, so its area is 2. The tilt factor √26 multiplies that area. A projected area of 2 alone is not the surface area.",
+        "Sketch check for question 18",
+        "For (a), draw two lines parallel to the y-axis at x = −4 and x = 4. For (b), draw an upward parabola with vertex (0,−2). In both sketches all points lie at z = 0."
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 20,
+      "title": "Only one patch of a cylinder.",
+      "points": null,
+      "blocks": [
+        "Find the area of the lateral patch x² + y² = 9 with 0 ≤ z ≤ 2 in the first quadrant x ≥ 0, y ≥ 0. Do not include either end cap. Show your parametrization and parameter limits."
+      ],
+      "tags": [
+        "surfaces"
+      ],
+      "hint": "Use angle and height. The angle range is a quarter-turn and there are no caps.",
+      "solution": [
+        "Quarter-cylinder lateral patch: 3π.",
+        "r (θ,z)=⟨3cosθ,3sinθ,z⟩,  0≤θ≤π/2,  0≤ z≤2",
+        "The parameter derivatives are ⟨−3 sin θ,3 cos θ,0⟩ and ⟨0,0,1⟩. Their cross product is ⟨3 cos θ,3 sin θ,0⟩ and has magnitude 3.",
+        "A=∫_0^(π/2)∫_0^2 3 dz dθ=3π",
+        "Check with arc length times height: (3π/2) × 2 = 3π. Adding circular end caps or using a full 2π angle would answer a different question."
+      ],
+      "source": "Current-scope targeted drill"
+    },
+    {
+      "id": 21,
+      "title": "The upper hemisphere.",
+      "points": null,
+      "blocks": [
+        "Find the surface area of x² + y² + z² = 4 with z ≥ 0 using a spherical parametrization and the surface-area cross product. Show why the area factor is 4 sin φ, not the spherical volume factor by assumption."
+      ],
+      "tags": [
+        "surfaces"
+      ],
+      "hint": "Use two spherical angles with radius fixed at 2. Differentiate the surface parametrization.",
+      "solution": [
+        "Upper hemisphere: 8π.",
+        "r (φ,θ)=⟨2sinφcosθ,2sinφsinθ,2cosφ⟩",
+        "0≤φ≤π/2,  0≤θ≤2π",
+        "r _φ=⟨2cosφcosθ,2cosφsinθ,-2sinφ⟩",
+        "r _θ=⟨-2sinφsinθ,2sinφcosθ,0⟩",
+        "These tangent vectors are perpendicular. Their lengths are 2 and 2 sin φ, so the cross-product magnitude is 4 sin φ. This is derived as an area scaling; there is no radial integration.",
+        "A=∫_0^(2π)∫_0^(π/2)4sinφ dφ dθ=8π",
+        "What to do with a mistake",
+        "Label it as geometry, differential, orientation, theorem conditions, differentiation or arithmetic. Redo the setup without the answer key. Then choose another problem of that type from the instructor’s list in the original study guide. Do not count a memorized numerical answer as mastery.",
+        "Sources: the previously downloaded Exam3-v1, Exam3-v2 and Exam3-formulas, plus the signed-in Brightspace Exam 3 coverage note. Formula-sheet diagrams were inspected as well as its text. All graph data and questions in this packet are new. Computations were independently checked with SymPy."
+      ],
+      "source": "Current-scope targeted drill"
+    }
+  ],
+  "formulas": [
+    "Cylindrical: x=r cos θ, y=r sin θ, z=z; dV=r dz dr dθ.",
+    "Spherical: x=ρ sin φ cos θ, y=ρ sin φ sin θ, z=ρ cos φ.",
+    "Spherical volume: dV=ρ² sin φ dρ dφ dθ. φ is measured down from +z.",
+    "Scalar line integral: ∫ f(r(t)) |r′(t)| dt.",
+    "Work: ∫ F(r(t)) · r′(t) dt. A dy integral uses y′(t) dt.",
+    "Potential: F=∇f => work=f(B)-f(A). Check the domain.",
+    "Green: ∮ P dx+Q dy = ∬ (Q_x-P_y) dA for positive orientation.",
+    "div F=P_x+Q_y+R_z; curl F=<R_y-Q_z,P_z-R_x,Q_x-P_y>.",
+    "Surface area: ∬ |r_u × r_v| du dv.",
+    "For z=g(x,y): dS=sqrt(1+g_x²+g_y²) dx dy."
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "title": "MATH 2300 · Exam 3 · NEW Remix A",
+  "instructions": [
+    "Eight questions, 100 points. Suggested practice time: 90 minutes (a study target, not an official exam time). Use your permitted reference materials and paper for sketches/work.",
+    "Answers are hidden until /solution. Use /hint only if stuck; /mark flags a question; /score N saves your own score. This is practice, not automatic grading.",
+    "New questions in the style of the posted past paper. Scope: triple integrals/coordinates, vector fields, line integrals, potentials, Green, curl/divergence, surface parametrizations and area. No Stokes, divergence theorem or flux."
+  ],
+  "topics": {
+    "concepts": "Concepts and theorem conditions",
+    "coordinates": "Triple integrals and coordinates",
+    "fields": "Vector-field graphs",
+    "line_integrals": "Line integrals and differentials",
+    "conservative": "Potentials and path independence",
+    "green": "Green’s theorem and orientation",
+    "operators": "Gradient, divergence and curl",
+    "surfaces": "Parametric surfaces and surface area"
+  },
+  "review": [
+    {
+      "title": "How this remix follows the original",
+      "blocks": [
+        "Remix A follows Exam3-v1 question order and point totals.",
+        "The excluded general 15.9 transformation question is replaced by a surface-area patch in A. The excluded double-integral-only order-change question is replaced by a scalar ds integral in B. The excluded 2D area statement is replaced by a surface-area statement in B. These substitutions target the verified current Exam 3 scope.",
+        "All other questions retain their original roles with changed functions, values, curves, fields or geometry. The arrow plots are newly generated; exact component pairs supply magnitude information in plain text.",
+        "Try the whole exam before revealing solutions. For focused practice, choose a topic or q1 through q8. Each exam saves progress independently from the original study bank and the other remix."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "title": "True or false? Give a brief justification.",
+      "points": 16,
+      "tags": [
+        "concepts",
+        "operators"
+      ],
+      "blocks": [
+        "Each part is worth 4 points. Assume all scalar functions and vector fields are sufficiently smooth on the stated domains.",
+        "(a) If f(x,y)=exp(xy)+x² and C is any closed piecewise-smooth curve in R², then ∮_C ∇f · dr = 0.",
+        "(b) Every conservative vector field on R³ has zero curl.",
+        "(c) In spherical coordinates, φ=π/3 describes a sphere.",
+        "(d) For every smooth scalar function f on R³, div(grad f)=0."
+      ],
+      "hint": "Separate the closed-path theorem, curl of a gradient, fixed-angle geometry, and divergence of a gradient.",
+      "solution": [
+        "(a) TRUE. The field is the gradient of a globally defined smooth potential. The start and end coincide, so the potential difference is zero.",
+        "(b) TRUE. F=∇f implies curl F=curl(∇f)=0 under the stated smoothness assumption.",
+        "(c) FALSE. With φ measured down from +z, φ=π/3 is the upper cone z=r/sqrt(3), not a fixed-distance surface.",
+        "(d) FALSE. div(grad f)=f_xx+f_yy+f_zz need not vanish. For f=x², it equals 2.",
+        "Self-score: each part 2 points for the classification and 2 for a valid reason or counterexample."
+      ],
+      "source": "Exam3-v1 Q1 style; new statements and functions."
+    },
+    {
+      "id": 2,
+      "title": "Read local divergence from a field plot",
+      "points": 6,
+      "tags": [
+        "fields",
+        "operators"
+      ],
+      "blocks": [
+        "The field below has components P(x,y) depending only on x and Q(x,y) depending only on y. Each component is a polynomial of degree at most two. Use the plotted exact component pairs and neighboring changes.",
+        {
+          "graph": "remix-a-div"
+        },
+        "(a) At A=(1,0), is divergence positive, negative, or zero? Explain. (3 points)",
+        "(b) At B=(-1,0), is divergence positive, negative, or zero? Explain. (3 points)"
+      ],
+      "hint": "Compare the horizontal component on either side of each point, then add the vertical component’s change from bottom to top.",
+      "solution": [
+        "The component table gives P=x² and Q=y under the stated polynomial/separability conditions. Therefore div F=2x+1.",
+        "(a) At A, divergence is 3: POSITIVE. The horizontal contribution is +2 and the vertical contribution is +1.",
+        "(b) At B, divergence is -1: NEGATIVE. The horizontal contribution is -2 and the vertical contribution is +1.",
+        "Equivalently, centered component differences at x=±1 and y=0 give those same values; centered differences are exact here for the stated degree bound.",
+        "Self-score: 1 point per correct sign and 2 per explanation using neighboring component changes."
+      ],
+      "source": "Exam3-v1 Q2 style; newly generated field and exact magnitude table."
+    },
+    {
+      "id": 3,
+      "title": "Find a three-variable potential and use endpoints",
+      "points": 15,
+      "tags": [
+        "conservative"
+      ],
+      "blocks": [
+        "Let F(x,y,z)=⟨6xy+z, 3x²+2yz, x+y²+4z⟩. Let C be the line segment from A=(1,-1,0) to B=(0,2,1).",
+        "(a) Find a potential f with ∇f=F, and verify all three components. (10 points)",
+        "(b) Evaluate ∫_C F · dr using your potential. (5 points)"
+      ],
+      "hint": "Integrate the first component in x, retain g(y,z), and match both remaining partial derivatives.",
+      "solution": [
+        "Integrate f_x=6xy+z: f=3x²y+xz+g(y,z).",
+        "Matching f_y gives 3x²+g_y=3x²+2yz, so g=y²z+h(z).",
+        "Matching f_z gives x+y²+h′(z)=x+y²+4z, so h=2z²+C.",
+        "Thus f=3x²y+xz+y²z+2z²+C. Its gradient reproduces every component of F.",
+        "f(B)=6 and f(A)=-3. Work=f(B)-f(A)=9.",
+        "Self-score: 4 points for integrating with a remaining-variable function, 4 for matching it, 2 for verification; 5 for the endpoint calculation with the correct sign."
+      ],
+      "source": "Exam3-v1 Q3 style; new field, potential and endpoints."
+    },
+    {
+      "id": 4,
+      "title": "Sphere and cone: choose coordinates and find volume",
+      "points": 15,
+      "tags": [
+        "coordinates"
+      ],
+      "blocks": [
+        "Let E be the part of x²+y²+z²≤16 that lies above the cone z=sqrt(3)*sqrt(x²+y²).",
+        "(a) Sketch or describe the solid and give its spherical-coordinate inequalities. (6 points)",
+        "(b) Set up and evaluate a triple integral for its volume. (9 points)"
+      ],
+      "hint": "On the cone, cot φ=sqrt(3). Above this upper cone means the smaller polar angles.",
+      "solution": [
+        "The solid is the portion of the radius-4 ball near the positive z-axis, inside the upper cone.",
+        "ρ≤4. The cone has φ=π/6, so 0≤θ≤2π, 0≤φ≤π/6, 0≤ρ≤4.",
+        "V=∫_(θ=0)^(2π) ∫_(φ=0)^(π/6) ∫_(ρ=0)^4 ρ² sin φ dρ dφ dθ.",
+        "The radial integral is 64/3; the angular φ integral is 1-sqrt(3)/2.",
+        "V=(128π/3)(1-sqrt(3)/2)=(64π/3)(2-sqrt(3)).",
+        "Self-score: 6 points for the region and three bounds; 3 for the volume element and correct setup, 6 for evaluation."
+      ],
+      "source": "Exam3-v1 Q4 style; new sphere radius and cone angle."
+    },
+    {
+      "id": 5,
+      "title": "Intersect parametric surfaces with the xy-plane",
+      "points": 10,
+      "tags": [
+        "surfaces"
+      ],
+      "blocks": [
+        "Sketch each intersection and give an equation in x and y. Each part is worth 5 points.",
+        "(a) r(u,v)=⟨2 cos u, v, 4 sin u⟩, 0≤u≤2π, v∈R.",
+        "(b) r(u,v)=⟨u+v, u²+cos(πv), v-1⟩, u,v∈R."
+      ],
+      "hint": "Set the z component to zero. In part (a), keep every allowed value of u; in part (b), eliminate u after solving for v.",
+      "solution": [
+        "(a) z=0 gives sin u=0, hence u=0,π,2π. These yield x=2 or x=-2 while y=v is arbitrary. Draw TWO vertical lines x=±2 in the xy-plane.",
+        "(b) z=0 gives v=1. Then x=u+1 and y=u²-1, hence y=(x-1)²-1. Draw the upward parabola with vertex (1,-1).",
+        "Self-score: per part, 2 points for setting z=0 and solving; 2 for the full equation/branches; 1 for a consistent sketch."
+      ],
+      "source": "Exam3-v1 Q5 style; new parametrizations and traces."
+    },
+    {
+      "id": 6,
+      "title": "Surface area of a triangular patch",
+      "points": 16,
+      "tags": [
+        "surfaces"
+      ],
+      "blocks": [
+        "Consider the surface r(u,v)=⟨u,v,2u-v⟩ over D={(u,v): u≥0, v≥0, u+v≤2}.",
+        "(a) Sketch D and give iterated bounds for du dv or dv du. (4 points)",
+        "(b) Compute r_u, r_v, and |r_u×r_v|. (6 points)",
+        "(c) Set up and evaluate the surface area. (6 points)"
+      ],
+      "hint": "The parameter domain is a right triangle. The tangent vectors are constant, so the area factor is constant too.",
+      "solution": [
+        "(a) D has vertices (0,0),(2,0),(0,2). One description is 0≤u≤2 and 0≤v≤2-u.",
+        "(b) r_u=⟨1,0,2⟩, r_v=⟨0,1,-1⟩, so r_u×r_v=⟨-2,1,1⟩ and its norm is sqrt(6).",
+        "(c) A=∫_(u=0)^2 ∫_(v=0)^(2-u) sqrt(6) dv du=2sqrt(6).",
+        "This is the sloped surface area, not just the parameter triangle’s area of 2.",
+        "Self-score: 4 points for D and bounds; 2 each for tangent vectors, cross product and norm; 3 for the area integral and 3 for evaluation."
+      ],
+      "source": "Current-scope replacement for the explicitly excluded Exam3-v1 Q6 (15.9 general change of variables); same 16-point slot."
+    },
+    {
+      "id": 7,
+      "title": "Green’s theorem with clockwise orientation",
+      "points": 12,
+      "tags": [
+        "green"
+      ],
+      "blocks": [
+        "Let C be x²+y²=4 traversed CLOCKWISE. Evaluate",
+        "∮_C (2y³+sin x) dx + (-x³+exp(y)) dy.",
+        "Show your orientation adjustment and your region of integration."
+      ],
+      "hint": "The x-only term in P and y-only term in Q disappear. For a disk, symmetry gives equal integrals of x² and y².",
+      "solution": [
+        "P_y=6y² and Q_x=-3x², hence Q_x-P_y=-3x²-6y².",
+        "Green’s usual sign gives the counterclockwise integral. Clockwise requires its negative.",
+        "I=-∫_(θ=0)^(2π) ∫_(r=0)^2 [-3r² cos²θ-6r² sin²θ] r dr dθ.",
+        "Since ∫_0^(2π) cos²θ dθ=∫_0^(2π) sin²θ dθ=π and ∫_0^2 r³ dr=4, I=36π.",
+        "Self-score: 3 points for Q_x-P_y, 3 for clockwise sign, 3 for correct disk bounds/Jacobian, 3 for evaluation."
+      ],
+      "source": "Exam3-v1 Q7 style; new coefficients, radius and orientation."
+    },
+    {
+      "id": 8,
+      "title": "Match formulas to newly generated vector-field plots",
+      "points": 10,
+      "tags": [
+        "fields"
+      ],
+      "blocks": [
+        "Match the three fields below to Plots A-D. One plot is unused. Use a point or axis to justify each match.",
+        "F(x,y)=⟨2x,-y⟩; G(x,y)=⟨y+1,-x⟩; H(x,y)=⟨-x,-2y⟩.",
+        {
+          "graph": "remix-a-match"
+        },
+        "Each correct match with a brief justification earns 3 points; identify the unused plot for 1 more point."
+      ],
+      "hint": "Check the origin and (1,0). Which field has a nonzero vector at the origin? Which points inward on both axes?",
+      "solution": [
+        "F is Plot D. At (1,0), F=⟨2,0⟩; at (0,1), F=⟨0,-1⟩: away along x, toward the origin along y.",
+        "G is Plot B. It has G(0,0)=⟨1,0⟩ and its zero is (0,-1). It rotates clockwise around that shifted center.",
+        "H is Plot A. It points inward on both axes, with vertical component -2y.",
+        "Plot C is unused; it is ⟨y,x⟩. At (1,0) it points up, unlike the three listed fields."
+      ],
+      "source": "Exam3-v1 Q8 style; four new magnitude-aware plots and three changed formulas."
+    }
+  ],
+  "formulas": [
+    "Cylindrical: x=r cos θ, y=r sin θ, z=z; dV=r dz dr dθ.",
+    "Spherical: x=ρ sin φ cos θ, y=ρ sin φ sin θ, z=ρ cos φ.",
+    "Spherical volume: dV=ρ² sin φ dρ dφ dθ. φ is measured down from +z.",
+    "Scalar line integral: ∫ f(r(t)) |r′(t)| dt.",
+    "Work: ∫ F(r(t)) · r′(t) dt. A dy integral uses y′(t) dt.",
+    "Potential: F=∇f => work=f(B)-f(A). Check the domain.",
+    "Green: ∮ P dx+Q dy = ∬ (Q_x-P_y) dA for positive orientation.",
+    "div F=P_x+Q_y+R_z; curl F=<R_y-Q_z,P_z-R_x,Q_x-P_y>.",
+    "Surface area: ∬ |r_u × r_v| du dv.",
+    "For z=g(x,y): dS=sqrt(1+g_x²+g_y²) dx dy."
+  ]
+}

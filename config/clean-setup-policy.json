@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "identifiers": [
+    {
+      "id": "owner-first-name",
+      "length": 5,
+      "sha256": "3f2e23b2ee1991da34bdc689a44a229d1b64f3b617d6569ffb6e19f760acfded"
+    },
+    {
+      "id": "owner-last-name",
+      "length": 5,
+      "sha256": "52c671db6fd9c34abac7c58ee73ba6e905a3a7a0eeff712a88f6e3254c83bda3"
+    },
+    {
+      "id": "owner-login",
+      "length": 8,
+      "sha256": "366577f1021599bfcaab651824d57f5428ab9a374ea83b898dcc04642d347071"
+    },
+    {
+      "id": "owner-email-1",
+      "length": 25,
+      "sha256": "8d5f289b432bc0eb8600344bb2485ec4ed6dc205298e28926105808629ae8eef"
+    },
+    {
+      "id": "owner-email-2",
+      "length": 28,
+      "sha256": "c1a8d3c39da8e979abaa0438fe4bf4c66a51f357fb5ed112ce2b8f0041c7f54a"
+    },
+    {
+      "id": "owner-course-1",
+      "length": 6,
+      "sha256": "43493b18ce60a428e9bed3a473b31ee8451ad32261f4c0aa9185cf4e3451b849"
+    },
+    {
+      "id": "owner-course-2",
+      "length": 6,
+      "sha256": "85597d005bdc70800c924698e51bed9bbbc67dc9ac58b27184af5ae282353a9c"
+    },
+    {
+      "id": "owner-course-3",
+      "length": 6,
+      "sha256": "2c36426fe8a4f2505f0f381d75f579e6790b763adfda2d5e7b9065a8be5d1534"
+    },
+    {
+      "id": "owner-course-4",
+      "length": 6,
+      "sha256": "3e8a8d132aa1a8a6636910dbdcf9d7925fd6821510da46fb4a3a0b705bbbf388"
+    },
+    {
+      "id": "owner-course-5",
+      "length": 6,
+      "sha256": "a6e3279a62882288b2b5f7eb50af11f48506d7a3f9dd86f3eb1e8a9663dc04f3"
+    },
+    {
+      "id": "owner-course-6",
+      "length": 6,
+      "sha256": "817fd7dbae64ecd2863fdc5312e1a7f75a42476ee95a52925ef8d714229726d2"
+    },
+    {
+      "id": "owner-calendar",
+      "length": 90,
+      "sha256": "e0f4977bc0bd69074fb84803d490dc7fd77f7e0e8ce771b8ce95e46841778f76"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "origin": "http://127.0.0.1:5173",
+  "timezone": "America/Chicago",
+  "ownerPrivateRequired": true,
+  "readPath": "/api/state",
+  "writePath": "/api/sync",
+  "sourceAccounts": {},
+  "managedCalendarId": "",
+  "brightspaceCalendarId": "",
+  "sourceIds": [],
+  "window": {
+    "pastDays": 7,
+    "futureDays": 90
+  },
+  "protocol": {},
+  "reminders": {},
+  "browserManagedSources": [
+    "brightspace_grades",
+    "gradescope",
+    "school_email",
+    "kortext",
+    "vhl"
+  ],
+  "actionQueuePath": "/api/action-queue",
+  "calendarActions": "Provider authorization is required. No connected calendar ships with this repository."
+}

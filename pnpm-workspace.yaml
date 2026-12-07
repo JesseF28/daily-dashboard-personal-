@@ -1,0 +1,9 @@
+packages:
+  - .
+storeDir: .sites-runtime/pnpm-store
+nodeLinker: hoisted
+enableGlobalVirtualStore: false
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

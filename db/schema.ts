@@ -1,0 +1,17 @@
+import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+export const items = sqliteTable('items', {
+ id:text('id').primaryKey(),source:text('source').notNull(),externalId:text('external_id').notNull(),
+ title:text('title').notNull(),kind:text('kind').notNull(),start:text('start'),end:text('end'),allDay:integer('all_day',{mode:'boolean'}).notNull().default(false),course:text('course'),location:text('location'),url:text('url'),detail:text('detail'),status:text('status').notNull().default('active'),updatedAt:text('updated_at').notNull(),fingerprint:text('fingerprint').notNull(),
+});
+export const sources=sqliteTable('sources',{id:text('id').primaryKey(),name:text('name').notNull(),status:text('status').notNull(),account:text('account'),detail:text('detail').notNull(),lastSync:text('last_sync'),lastAttempt:text('last_attempt')});
+export const activity=sqliteTable('activity',{id:text('id').primaryKey(),at:text('at').notNull(),source:text('source').notNull(),title:text('title').notNull(),detail:text('detail').notNull()});
+export const preferences=sqliteTable('preferences',{id:text('id').primaryKey(),value:text('value').notNull()});
+export const requests=sqliteTable('sync_requests',{id:text('id').primaryKey(),at:text('at').notNull(),status:text('status').notNull()});
+export const courseSnapshots=sqliteTable('course_snapshots',{id:text('id').primaryKey(),snapshot:text('snapshot').notNull(),observedAt:text('observed_at').notNull()});
+export const assistantMessages=sqliteTable('assistant_messages',{id:text('id').primaryKey(),role:text('role').notNull(),body:text('body').notNull(),refs:text('refs').notNull().default('[]'),createdAt:text('created_at').notNull()});
+export const assistantActions=sqliteTable('assistant_actions',{id:text('id').primaryKey(),messageId:text('message_id'),kind:text('kind').notNull(),payload:text('payload').notNull(),status:text('status').notNull().default('proposed'),result:text('result'),error:text('error'),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull()});
+export const emailDrafts=sqliteTable('email_drafts',{id:text('id').primaryKey(),sourceId:text('source_id'),recipient:text('recipient').notNull(),subject:text('subject').notNull(),body:text('body').notNull(),status:text('status').notNull().default('draft'),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull()});
+export const studyPlans=sqliteTable('study_plans',{id:text('id').primaryKey(),assessmentId:text('assessment_id').notNull(),plan:text('plan').notNull(),status:text('status').notNull().default('active'),updatedAt:text('updated_at').notNull()});
+export const studySessions=sqliteTable('study_sessions',{id:text('id').primaryKey(),planId:text('plan_id').notNull(),title:text('title').notNull(),start:text('start').notNull(),end:text('end').notNull(),detail:text('detail').notNull(),status:text('status').notNull().default('planned'),manual:integer('manual').notNull().default(0),actionId:text('action_id'),updatedAt:text('updated_at').notNull()});
+export const studyMaterials=sqliteTable('study_materials',{id:text('id').primaryKey(),course:text('course').notNull(),title:text('title').notNull(),url:text('url').notNull(),excerpt:text('excerpt').notNull(),updatedAt:text('updated_at').notNull()});
+export const practiceFeedback=sqliteTable('practice_feedback',{id:text('id').primaryKey(),course:text('course').notNull(),topic:text('topic').notNull(),confidence:text('confidence').notNull(),updatedAt:text('updated_at').notNull()});
