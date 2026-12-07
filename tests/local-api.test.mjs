@@ -25,7 +25,11 @@ test('standalone routes work without ChatGPT and preserve review boundaries',{sk
   });
   await t.test('preferences persist through the ordinary app API',async()=>{
     assert.equal((await post('/api/preferences',{id:'quietHours',value:false})).status,200);
-    const state=await (await fetch(url.origin+'/api/state')).json();assert.equal(state.preferences.quietHours,false);
+    assert.equal((await post('/api/preferences',{id:'homeView',value:'drafts'})).status,200);
+    assert.equal((await post('/api/preferences',{id:'homeView',value:'unavailable'})).status,400);
+    const state=await (await fetch(url.origin+'/api/state')).json();
+    assert.equal(state.preferences.quietHours,false);
+    assert.equal(state.preferences.homeView,'drafts');
   });
   await t.test('draft creation stays editable and exposes no send operation',async()=>{
     const id=randomUUID();const proposal={kind:'draft_email',title:'Standalone test draft',itemId:null,start:null,end:null,recipient:null,subject:'Local verification',body:'A draft in an isolated database.',course:null,notes:'Local runtime test'};

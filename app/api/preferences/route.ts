@@ -1,7 +1,10 @@
 import { database,json,validOrigin } from '@/lib/data';
 import { getChatGPTUser } from '@/app/chatgpt-auth';
 import { z } from 'zod';
-const schema=z.object({id:z.enum(['quietHours','notifications','dismissed','snoozed','theme','calendarView','gradeScenarios']),value:z.unknown()});
+const schema=z.discriminatedUnion('id',[
+ z.object({id:z.literal('homeView'),value:z.enum(['today','drafts'])}),
+ z.object({id:z.enum(['quietHours','notifications','dismissed','snoozed','theme','calendarView','gradeScenarios']),value:z.unknown()}),
+]);
 export async function POST(request:Request){
  if(!validOrigin(request)||!await getChatGPTUser())return json({error:'Sign in required'},403);
  let p;try{p=schema.safeParse(await request.json());}catch{return json({error:'Invalid JSON'},400);}
